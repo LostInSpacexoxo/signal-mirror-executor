@@ -181,3 +181,36 @@ npm run verify:package
 The offline suite uses loopback HTTP and ephemeral credentials for direct-SDK and adapter comparisons. Package verification requires npm and tar. It inspects the archive, installs it in a temporary project and checks both CLI and ESM entry points.
 
 To opt in to public exchange traffic, run `SIGNAL_MIRROR_LIVE_DATA=1 npm run test:live`. The probe fetches market data and computes one keyless local plan per market per exchange. It emits each result as JSON and returns a failing exit code if any check fails. Regional availability and exchange maintenance can affect the result.
+
+### Verified live keyless output (2026-12-25)
+
+`SIGNAL_MIRROR_LIVE_DATA=1 npm run test:live` passed **20/20** keyless venue/market checks (all 10 exchanges, spot and linear perpetuals):
+
+```json
+{"target":"gateio:spot","ok":true,"order":{"estimatedAveragePrice":"50504.3","exchange":"gateio","market":"spot","instrument":"BTC_USDT","side":"buy","price":"50504.3","size":"0.000061","notional":"3.0807623","slippageBps":"0"}}
+{"target":"gateio:linear","ok":true,"order":{"estimatedAveragePrice":"50476.3","exchange":"gateio","market":"linear","instrument":"BTC_USDT","side":"buy","price":"50476.3","size":"2","notional":"10.09526","slippageBps":"0"}}
+{"target":"kucoin:spot","ok":true,"order":{"estimatedAveragePrice":"50452","exchange":"kucoin","market":"spot","instrument":"BTC-USDT","side":"buy","price":"50452","size":"0.00001001","notional":"0.50502452","slippageBps":"0"}}
+{"target":"kucoin:linear","ok":true,"order":{"estimatedAveragePrice":"50511.4","exchange":"kucoin","market":"linear","instrument":"XBTUSDTM","side":"buy","price":"50511.4","size":"2","notional":"101.0228","slippageBps":"0"}}
+{"target":"coinbase:spot","ok":true,"order":{"estimatedAveragePrice":"50471.53","exchange":"coinbase","market":"spot","instrument":"BTC-USD","side":"buy","price":"50471.53","size":"0.00001983","notional":"1.0008504399","slippageBps":"0"}}
+{"target":"coinbase:linear","ok":true,"order":{"estimatedAveragePrice":"50480.4","exchange":"coinbase","market":"linear","instrument":"BTC_USDC-PERPETUAL","side":"buy","price":"50480.4","size":"0.0002","notional":"10.09608","slippageBps":"0"}}
+{"target":"hyperliquid:spot","ok":true,"order":{"estimatedAveragePrice":"69.996","exchange":"hyperliquid","market":"spot","instrument":"10107","side":"buy","price":"69.996","size":"0.16","notional":"11.19936","slippageBps":"0"}}
+{"target":"hyperliquid:linear","ok":true,"order":{"estimatedAveragePrice":"50481","exchange":"hyperliquid","market":"linear","instrument":"0","side":"buy","price":"50481","size":"0.00021","notional":"10.60101","slippageBps":"0"}}
+{"target":"kraken:spot","ok":true,"order":{"estimatedAveragePrice":"50465.3","exchange":"kraken","market":"spot","instrument":"XBTUSD","side":"buy","price":"50465.3","size":"0.00006001","notional":"3.028422653","slippageBps":"0"}}
+{"target":"kraken:linear","ok":true,"order":{"estimatedAveragePrice":"50466","exchange":"kraken","market":"linear","instrument":"PF_XBTUSD","side":"buy","price":"50466","size":"0.0002","notional":"10.0932","slippageBps":"0"}}
+{"target":"htx:spot","ok":true,"order":{"estimatedAveragePrice":"50479.53","exchange":"htx","market":"spot","instrument":"btcusdt","side":"buy","price":"50479.53","size":"0.000021","notional":"1.06007013","slippageBps":"0"}}
+{"target":"htx:linear","ok":true,"order":{"estimatedAveragePrice":"50455.2","exchange":"htx","market":"linear","instrument":"BTC-USDT","side":"buy","price":"50455.2","size":"2","notional":"100.9104","slippageBps":"0"}}
+{"target":"binance:spot","ok":true,"order":{"estimatedAveragePrice":"50481.93","exchange":"binance","market":"spot","instrument":"BTCUSDT","side":"buy","price":"50481.93","size":"0.00011","notional":"5.5530123","slippageBps":"0"}}
+{"target":"binance:linear","ok":true,"order":{"estimatedAveragePrice":"50458.1","exchange":"binance","market":"linear","instrument":"BTCUSDT","side":"buy","price":"50458.1","size":"0.002","notional":"100.9162","slippageBps":"0"}}
+{"target":"bybit:spot","ok":true,"order":{"estimatedAveragePrice":"50484.1","exchange":"bybit","market":"spot","instrument":"BTCUSDT","side":"buy","price":"50484.1","size":"0.000101","notional":"5.0988941","slippageBps":"0"}}
+{"target":"bybit:linear","ok":true,"order":{"estimatedAveragePrice":"50461.1","exchange":"bybit","market":"linear","instrument":"BTCUSDT","side":"buy","price":"50461.1","size":"0.002","notional":"100.9222","slippageBps":"0"}}
+{"target":"okx:spot","ok":true,"order":{"estimatedAveragePrice":"50480.3","exchange":"okx","market":"spot","instrument":"BTC-USDT","side":"buy","price":"50480.3","size":"0.00001001","notional":"0.505307803","slippageBps":"0"}}
+{"target":"okx:linear","ok":true,"order":{"estimatedAveragePrice":"50455.1","exchange":"okx","market":"linear","instrument":"BTC-USDT-SWAP","side":"buy","price":"50455.1","size":"0.02","notional":"10.09102","slippageBps":"0"}}
+{"target":"bitget:spot","ok":true,"order":{"estimatedAveragePrice":"50473.67","exchange":"bitget","market":"spot","instrument":"BTCUSDT","side":"buy","price":"50473.67","size":"0.000021","notional":"1.05994707","slippageBps":"0"}}
+{"target":"bitget:linear","ok":true,"order":{"estimatedAveragePrice":"50443.8","exchange":"bitget","market":"linear","instrument":"BTCUSDT","side":"buy","price":"50443.8","size":"0.0002","notional":"10.08876","slippageBps":"0"}}
+```
+
+Live keyless CLI dry-run (`validate`, `plan`, `run`, `status`, `cancel`):
+
+```json
+{"line":1,"results":[{"key":"live-check-1:gateio:spot","status":"planned","order":{"estimatedAveragePrice":"1613.99","exchange":"gateio","market":"spot","instrument":"ETH_USDT","side":"buy","price":"1613.99","size":"0.0154","notional":"24.855446","slippageBps":"0"}},{"key":"live-check-1:kucoin:linear","status":"planned","order":{"estimatedAveragePrice":"1613.93","exchange":"kucoin","market":"linear","instrument":"ETHUSDTM","side":"buy","price":"1613.93","size":"1","notional":"16.1393","slippageBps":"0"}},{"key":"live-check-1:okx:spot","status":"planned","order":{"estimatedAveragePrice":"1613.38","exchange":"okx","market":"spot","instrument":"ETH-USDT","side":"buy","price":"1613.38","size":"0.015495","notional":"24.9993231","slippageBps":"0"}},{"key":"live-check-1:bybit:linear","status":"planned","order":{"estimatedAveragePrice":"1612.66","exchange":"bybit","market":"linear","instrument":"ETHUSDT","side":"buy","price":"1612.66","size":"0.01","notional":"16.1266","slippageBps":"0"}}]}
+```
